@@ -1,27 +1,16 @@
-import { Schema, model, models } from "mongoose";
+import mongoose, { Schema } from "mongoose";
 
-export interface IProject {
-    title: string;
-    slug: string;
-    description: string;
-    tech: string[];
-    image?: string;
-    demoUrl?: string;
-    githubUrl?: string;
-    createdAt?: Date;
-}
-
-const ProjectSchema = new Schema<IProject>(
+const ProjectSchema = new Schema(
     {
         title: { type: String, required: true },
-        slug: { type: String, required: true, unique: true },
         description: { type: String, required: true },
         tech: [{ type: String }],
-        image: String,
-        demoUrl: String,
-        githubUrl: String,
+        github: { type: String },
+        demo: { type: String },
+        image: { type: String }, // بعداً امکان آپلود هم اضافه می‌کنیم
     },
     { timestamps: true }
 );
 
-export default models.Project || model<IProject>("Project", ProjectSchema);
+export default mongoose.models.Project ||
+    mongoose.model("Project", ProjectSchema);

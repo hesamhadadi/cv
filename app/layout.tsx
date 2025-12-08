@@ -1,27 +1,38 @@
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
+import { Toaster } from "react-hot-toast";
+import { Inter } from "next/font/google";
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+});
 
 export const metadata = {
   title: "Nassim Portfolio",
-  description: "Portfolio website built with Next.js + TypeScript",
+  description: "Admin panel and personal portfolio built with Next.js",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fa" dir="rtl">
-      <body className="bg-gray-950 text-white">
-        <Navbar />
+    <html lang="en" className={inter.variable}>
+      <body className="bg-[#0a0f14] text-gray-200 min-h-screen antialiased">
 
-        <main className="min-h-screen max-w-6xl mx-auto px-4 py-10">
-          {children}
-        </main>
+        {/* Global Toast Notifications */}
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 2500,
+            style: {
+              background: "#1f2937",
+              color: "#fff",
+              borderRadius: "8px",
+              fontSize: "14px",
+            },
+          }}
+        />
 
-        <Footer />
+        {/* All Pages */}
+        {children}
       </body>
     </html>
   );

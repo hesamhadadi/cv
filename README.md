@@ -65,3 +65,4 @@ middleware.ts    # Route protection
 ## Author
 
 Hesam Hadadi — Senior Frontend Engineer · [hesamhaddadi.com](https://hesamhaddadi.com)
+

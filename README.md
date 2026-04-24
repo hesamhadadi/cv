@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal CV & Portfolio
+
+A dynamic CV / portfolio site with a full admin panel for managing projects, certificates, profile content, and incoming messages.
+
+🌐 **Live:** https://cv-phi-pied.vercel.app
+
+## Features
+
+### Public
+- 🏠 Landing page with profile summary, skills, and featured projects
+- 📄 Dynamic projects & certificates sections loaded from MongoDB
+- ✉️  Contact form that stores messages in the database
+
+### Admin (`/admin`)
+- 🔐 JWT-based authentication with a bootstrap `createAdmin` script
+- 🧾 CRUD for projects, certificates, and profile details
+- 📥 Inbox view for visitor messages
+
+## Stack
+
+| Layer | Tech |
+|-------|------|
+| Framework | Next.js 16 (App Router) |
+| Language | TypeScript |
+| UI | Tailwind CSS 4, Headless UI, Lucide icons |
+| Data | MongoDB + Mongoose |
+| Auth | JWT + bcrypt |
+| UX | react-hot-toast, React 19 |
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # fill MongoDB URI + JWT secret
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Bootstrap an admin user
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+node scripts/createAdmin.js
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Build & Deploy
 
-## Learn More
+```bash
+npm run build
+npm run start
+```
 
-To learn more about Next.js, take a look at the following resources:
+Deploys cleanly to Vercel — just set the environment variables in the project settings.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+app/             # Next.js App Router pages
+components/      # UI components (Navbar, Footer, Admin*)
+lib/             # db connection & helpers
+models/          # Mongoose models: Profile, Project, Certificate, Message, User
+scripts/         # createAdmin.js
+types/           # Shared TypeScript types
+middleware.ts    # Route protection
+```
 
-## Deploy on Vercel
+## Author
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Hesam Hadadi — Senior Frontend Engineer · [hesamhaddadi.com](https://hesamhaddadi.com)

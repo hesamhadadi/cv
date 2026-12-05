@@ -4,6 +4,8 @@ A dynamic CV / portfolio site with a full admin panel for managing projects, cer
 
 🌐 **Live:** https://cv-phi-pied.vercel.app
 
+This repository demonstrates a CMS-backed portfolio with an administrative dashboard. Hesam's primary website is [hesamhaddadi.com](https://hesamhaddadi.com). The `/resume` route currently displays a coming-soon message.
+
 ## Features
 
 ### Public
@@ -35,11 +37,11 @@ cp .env.example .env.local   # fill MongoDB URI + JWT secret
 npm run dev
 ```
 
+Generate a unique `JWT_SECRET` with `openssl rand -hex 32` and replace the template value before starting. Start MongoDB locally or provide a development database URI.
+
 ### Bootstrap an admin user
 
-```bash
-node scripts/createAdmin.js
-```
+Review `scripts/createAdmin.js` before running it. It currently contains fixed account credentials and logs the database URI. Configure unique credentials and remove URI logging before using it with your own database.
 
 ## Build & Deploy
 
